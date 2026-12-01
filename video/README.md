@@ -15,7 +15,7 @@ python3 ../tools/match_words.py public/whisper_raw.json ../script.txt public/sou
 python3 ../tools/resolve_beats.py ../beats.json public/words.json > src/timeline.json
 # 3. stills (one per beat, 0.5 s in) + cover, then the render and the §11 checks
 node scripts/stills.mjs
-npx remotion render Reel out/reel.mp4 --codec h264 --crf 16 --audio-bitrate 320k
+npx remotion render Reel out/reel.mp4 --codec h264 --crf 16 --audio-bitrate 320k --pixel-format yuv420p
 ./scripts/check.sh
 ```
 

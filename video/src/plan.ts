@@ -86,7 +86,7 @@ const egm = {url: 'github.com/google/elephant-goldfish-model', tab: 'GitHub - go
   const cutF = syncF(b12, 'тысячи');
   add({key: 'egm-site', beat: 'B12', to: cutF, frame: 'browser', rect: R.CARD, url: 'egm.dev', tab: 'Elephant-Goldfish Model', page: P.EgmSite});
   add({key: 'egm-repo-2', beat: 'B12', from: cutF, frame: 'browser', rect: R.CARD, ...egm, page: P.EgmRepo, cut: true,
-    ev: {google: sw(b12, 'Google')}, cam: [{at: cutF - 30, s: 2.1, a: 'crumbs', align: 'center', dur: 1, noFit: true}]});
+    ev: {google: sw(b12, 'Google')}, cam: [{at: cutF - 30, s: 2.1, a: 'crumbs', align: 'center', dur: 1}]});
 }
 // B13–B16 Agent Reach
 const ar = {url: 'github.com/Panniantong/Agent-Reach', tab: 'GitHub - Panniantong/Agent-Reach'};
