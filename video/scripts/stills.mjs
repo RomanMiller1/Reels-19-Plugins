@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const tl = JSON.parse(fs.readFileSync('src/timeline.json', 'utf8'));
+// keep in sync with LAYOUT_V3 in src/timeline.ts
+const V3 = {B16: 'FULLFACE', B19: 'CARD', B20: 'FULLFACE'};
+for (const b of tl.beats) b.layout = V3[b.id] ?? b.layout;
 const browserExecutable = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const outDir = path.resolve('out/stills');
 fs.mkdirSync(outDir, {recursive: true});

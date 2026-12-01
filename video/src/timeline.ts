@@ -23,7 +23,9 @@ export type Beat = {
 };
 export type Word = {word: string; start: number; end: number; sentence: number};
 
-export const beats: Beat[] = (tl as any).beats.map((b: Beat) => ({...b, to: b.to ?? DURATION}));
+/** v3 (author's request): more full-screen face moments between graphics, like the reference rhythm. */
+export const LAYOUT_V3: Record<string, Beat['layout']> = {B16: 'FULLFACE', B19: 'CARD', B20: 'FULLFACE'};
+export const beats: Beat[] = (tl as any).beats.map((b: Beat) => ({...b, layout: LAYOUT_V3[b.id] ?? b.layout, to: b.to ?? DURATION}));
 export const words: Word[] = (tl as any).words;
 
 export const sec = (t: number) => Math.round(t * FPS);

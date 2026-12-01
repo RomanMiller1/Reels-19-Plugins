@@ -18,7 +18,7 @@ export const SourceFrame: React.FC<{f: number; style: React.CSSProperties}> = ({
 
 /* ---------------- 5.4 Captions ---------------- */
 // v2 layout: everything sits higher, away from the Instagram name / caption overlay at the bottom
-export const CAP_Y: Record<string, number> = {SPLIT: 848, CARD: 848, TITLE: 848, HUB: 1350, FULLFACE: 1300};
+export const CAP_Y: Record<string, number> = {SPLIT: 868, CARD: 1370, TITLE: 1130, HUB: 1380, FULLFACE: 1300};
 const CAP_SIZE = 76;
 const CAP_MAX_W = 800; // centred at 540 → stays inside the safe zone x 60–940
 
@@ -130,13 +130,13 @@ export const Cta: React.FC<{f: number}> = ({f}) => {
 };
 
 /* ---------------- 5.5 FaceBox ---------------- */
-export const FACE = {x: 108, y: 980, w: 864, h: 520};
+export const FACE = {x: 108, y: 1000, w: 864, h: 940}; // v3: square-ish, runs past the bottom edge
 const K = 0.92; // source scale inside the box
-const SRC_TOP = 474; // frame y of the source's top row → head top (src ≈479) lands at ≈915, ~65 px above the box
+const SRC_TOP = 489; // frame y of the source's top row → head top (src ≈479) lands at ≈930, ~70 px above the box
 // head strip from tools/head_matte.py: source rows 400..576 with alpha
 const STRIP_Y0 = 400;
 const STRIP_H = 176;
-const FACE_LAYOUTS = ['SPLIT', 'TITLE', 'CARD'];
+const FACE_LAYOUTS = ['SPLIT'];
 
 type Run = {from: number; to: number; next?: Beat};
 const runs: Run[] = [];
@@ -157,13 +157,22 @@ export const FaceBox: React.FC<{f: number}> = ({f}) => {
   let dy = 0;
   let o = 1;
   let s = 1;
-  if (run.from > 0) dy = 640 * (1 - spr(f - run.from, {damping: 28, stiffness: 170, mass: 1}));
+  // v3: no sliding in/out — the box pops in with the layout (scale 0.96→1 + fade, 6f) and fades out like other elements
+  if (run.from > 0) {
+    const pin = spr(f - run.from, {damping: 20, stiffness: 220, mass: 0.8});
+    s = 0.96 + 0.04 * pin;
+    o = clamp01((f - run.from) / 5);
+  }
   if (f >= run.to - 4 && !toFull) {
     if (toHub) {
       const p = lin(f, run.to, run.to + 8);
-      o = 1 - p;
-      s = 1 - 0.04 * p;
-    } else dy += 700 * Math.pow(lin(f, run.to - 4, run.to + 6), 2);
+      o *= 1 - p;
+      s *= 1 - 0.04 * p;
+    } else {
+      const x = exitAt(f, run.to - 4);
+      o *= x.o;
+      s *= x.s;
+    }
   }
   if ((toHub && f >= run.to + 8) || (!toHub && f >= run.to + 6)) return null;
   // B01 resize-by-cursor: 62% → 100% width over 14 frames, grabbed at frame 2
@@ -218,7 +227,7 @@ export const hubTimes = (): HubT => {
 };
 export const tileLitAt = (k: number, t: HubT) => t.lit0 + ((t.lit1 - t.lit0) * k) / 24;
 
-export const Hub: React.FC<{f: number; t: HubT; cx?: number; cy?: number; still?: boolean}> = ({f, t, cx = 540, cy = 820, still}) => {
+export const Hub: React.FC<{f: number; t: HubT; cx?: number; cy?: number; still?: boolean}> = ({f, t, cx = 540, cy = 840, still}) => {
   const R = 410;
   const cIn = still ? 1 : spr(f - t.start, {damping: 14, stiffness: 170});
   const litCount = TILE_IDX.filter((k) => still || f >= tileLitAt(k, t)).length;
@@ -310,13 +319,13 @@ export const TitleLayer: React.FC<{f: number}> = ({f}) => {
   const lines = b.name!.text.split('\n');
   const lineAt = [sec(b.name!.on_word_t), b.name!.line2_on_word_t !== undefined ? sec(b.name!.line2_on_word_t) : sec(b.name!.on_word_t)];
   // v2: the name sits in the caption slot on one line (parts of a two-part name still appear on their own words)
-  const size = fitFontSize(lines.join(' '), "'Inter Display'", 900, 88, 800, -0.015);
+  const size = fitFontSize(lines.join(' '), "'Inter Display'", 900, 96, 800, -0.015);
   const at0 = lineAt[0];
   const p = easeOutCubic(lin(f, at0, at0 + 6));
   const sc = f < at0 + 6 ? lerp(1, 1.04, p) : 1 + 0.04 * (1 - easeOutCubic(lin(f, at0 + 6, at0 + 12)));
   return (
-    <div style={{position: 'absolute', inset: 0, opacity: ex.o, transform: `scale(${ex.s})`, transformOrigin: '540px 560px'}}>
-      <Header f={f} title={b.header!.title} chip={b.header!.chip} titleAt={b.from} chipAt={Math.max(chipAt, b.from + 4)} titleY={236} chipY={314} />
+    <div style={{position: 'absolute', inset: 0, opacity: ex.o, transform: `scale(${ex.s})`, transformOrigin: '540px 700px'}}>
+      <Header f={f} title={b.header!.title} chip={b.header!.chip} titleAt={b.from} chipAt={Math.max(chipAt, b.from + 4)} titleY={250} chipY={330} />
       {f >= at0 && (
         <div style={{position: 'absolute', left: 0, right: 0, top: CAP_Y.TITLE, transform: `translateY(-50%) translateY(${24 * (1 - p)}px) scale(${sc})`,
           opacity: p, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 900, fontSize: size, color: C.ink, lineHeight: 1, letterSpacing: '-0.015em',

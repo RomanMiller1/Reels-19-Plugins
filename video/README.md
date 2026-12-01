@@ -23,12 +23,13 @@ npx remotion render Reel out/reel.mp4 --codec h264 --crf 16 --audio-bitrate 320k
 ./scripts/check.sh
 ```
 
-## Layout v2 (author's notes after the first cut)
+## Layout v3 (author's notes)
 
-- Everything sits higher: card y 160–790, caption / plugin name at y 848, face box y 980–1500 — clear of the
-  Instagram name / caption overlay at the bottom. The head comes out over the top edge of the face box.
-- The face box stays on screen from B04 to B21 (TITLE and CARD beats included) instead of sliding in and out
-  for every beat; it appears only twice (B01, B04) and leaves for the hub and the two FULLFACE beats.
+- Rhythm like the reference: SPLIT (graphics on top, face below) → graphics only (TITLE / CARD / HUB) → full-screen face.
+  Extra full-screen beats: B16, B20; B19 is a graphics-only card (`LAYOUT_V3` in `src/timeline.ts`).
+- SPLIT splits the screen roughly in half: card y 160–800, caption y 868, face box from y 1000 down past the
+  bottom edge; the head comes out over the top edge of the box (`tools/head_matte.py`).
+- The face box pops in / fades out with its layout instead of sliding in from the bottom.
 - On screen «бесплатны» reads «бесплатные» (`ON_SCREEN` in `src/captions.ts`).
 - Caption keyword chips: words appear as plain text, the chip wipes over the phrase on its last word.
 

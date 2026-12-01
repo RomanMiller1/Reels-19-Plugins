@@ -70,16 +70,15 @@ add('pop.wav', w('B12', 'Google') - LEAD, -12, 'B12 chip');
 add('marker.wav', w('B14', 'угодно') - LEAD, -14, 'B14 marker');
 add('pop.wav', w('B14', 'угодно') - LEAD, -12, 'B14 chip');
 for (const x of ['LinkedIn', 'Instagram', 'X', 'Reddit']) add('pop_high.wav', w('B15', x) - LEAD, -14, `B15 ${x}`);
-add('zoom_in.wav', beat('B16').from, -18, 'B16 zoom');
+// v3: B16 is FULLFACE (cut in + chip only)
+add('whoosh_short.wav', beat('B16').from, -18, 'B16 cut to full face');
 add('pop.wav', w('B16', 'копейки') - LEAD, -12, 'B16 chip');
-add('marker.wav', w('B16', 'API') - LEAD, -14, 'B16 marker');
 // B18–B20
 add('marker.wav', w('B18', 'Anthropic') - LEAD, -14, 'B18 marker');
 add('pop.wav', w('B18', 'Anthropic') - LEAD, -12, 'B18 chip');
 add('marker.wav', Math.max(beat('B19').from + 4, w('B19', 'сканирует') - LEAD), -14, 'B19 marker');
 for (const x of ['скиллы', 'субагентов', 'MCP-серверы']) add('pop_high.wav', w('B19', x) - LEAD, -14, `B19 ${x}`);
 add('whoosh_short.wav', beat('B20').from, -18, 'B20 beat');
-add('marker.wav', w('B20', 'отсекает') - LEAD, -14, 'B20 marker');
 add('pop.wav', w('B20', 'лишнее') - LEAD, -12, 'B20 chip');
 // B21 / B22
 add('whoosh_long.wav', beat('B21').from, -14, 'B21 scroll');

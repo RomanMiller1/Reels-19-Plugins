@@ -24,14 +24,16 @@ export type Spec = {
 };
 
 // §4 layouts
-// v2: the face stays on screen from B04 to B21, so every card lives above it (caption / name at y 848, face box from y 980)
+// v3: SPLIT = motion graphics in the top half, face in the bottom half (face box from y 1000 down past the edge);
+// TITLE / CARD / HUB = graphics only; FULLFACE = face only — alternating like the reference
 export const R = {
-  B01: {x: 90, y: 360, w: 900, h: 430},
-  SPLIT: {x: 90, y: 160, w: 900, h: 630},
-  TITLE: {x: 90, y: 360, w: 900, h: 430},
-  CARD: {x: 90, y: 160, w: 900, h: 630},
+  B01: {x: 90, y: 360, w: 900, h: 440},
+  SPLIT: {x: 90, y: 160, w: 900, h: 640},
+  TITLE: {x: 90, y: 400, w: 900, h: 620},
+  CARD: {x: 70, y: 220, w: 940, h: 1040},
 };
-const SQUARE = {x: 225, y: 160, w: 630, h: 630};
+const SQUARE = {x: 220, y: 160, w: 640, h: 640};
+const BIG_SQUARE = {x: 90, y: 250, w: 900, h: 900};
 export const CHROME_H = 116; // tab bar 64 + address bar 52
 
 const B = (id: string) => beat(id);
@@ -63,7 +65,7 @@ add({key: 'pt-img', beat: 'B04', frame: 'browser', rect: R.TITLE, ...ponytail, p
 }
 {
   const b = B('B06');
-  add({key: 'pt-half', beat: 'B06', frame: 'browser', rect: R.CARD, ...ponytail, page: P.PonytailHalfTheCode,
+  add({key: 'pt-half', beat: 'B06', frame: 'browser', rect: {x: 70, y: 330, w: 940, h: 820}, ...ponytail, page: P.PonytailHalfTheCode,
     cam: [{at: syncF(b, 'качестве'), s: 1.55, a: 'b98', noFit: true}], sel: [{a: 'b98', at: sw(b, 'точности'), pad: 6}]});
 }
 // B07–B09 Unslop
@@ -75,7 +77,7 @@ add({key: 'unslop-repo', beat: 'B07', frame: 'browser', rect: R.TITLE, url: 'git
   const ev = {bump: sw(b8, 'страшненькие'), wipe: b9.from};
   const sel = [{a: '__card', at: b8.from + 6, pad: 0}];
   add({key: 'unslop-img', beat: 'B08', frame: 'plain', rect: SQUARE, page: P.UnslopBeforeAfter, ev, sel, fill: true});
-  add({key: 'unslop-img', beat: 'B09', frame: 'plain', rect: SQUARE, page: P.UnslopBeforeAfter, ev, sel, fill: true});
+  add({key: 'unslop-img', beat: 'B09', frame: 'plain', rect: BIG_SQUARE, page: P.UnslopBeforeAfter, ev, sel, fill: true});
 }
 // B10–B12 EGM
 const egm = {url: 'github.com/google/elephant-goldfish-model', tab: 'GitHub - google/elephant-goldfish-model'};
@@ -105,13 +107,9 @@ add({key: 'ar-repo', beat: 'B13', frame: 'browser', rect: R.TITLE, ...ar, page: 
   // the table is taller than the card now: the camera follows the highlighted rows
   const cam = [['linkedin', b.from + 2], ['instagram', ev.instagram - 8], ['twitter', ev.twitter - 8], ['reddit', ev.reddit - 8]].map(
     ([a, at]) => ({at: at as number, s: 1, a: 'row-' + a, dur: 12}));
-  add({key: 'ar-table', beat: 'B15', frame: 'plain', rect: R.CARD, page: P.PlatformTable, ev, cam});
+  add({key: 'ar-table', beat: 'B15', frame: 'plain', rect: {x: 70, y: 230, w: 940, h: 1020}, page: P.PlatformTable, ev, cam});
 }
-{
-  const b = B('B16');
-  add({key: 'ar-repo-2', beat: 'B16', frame: 'browser', rect: R.SPLIT, ...ar, page: P.AgentReachRepo, ev: {m: sw(b, 'API')},
-    cam: [{at: b.from, s: 1.22, a: 'about', align: 'center'}]});
-}
+// B16 is FULLFACE in v3 (timeline.ts LAYOUT_V3)
 // B17–B20 Claude Code Setup
 {
   add({key: 'setup-mkt', beat: 'B17', frame: 'browser', rect: R.TITLE, url: 'claude.com/marketplace/plugins/claude-code-setup',
@@ -121,12 +119,9 @@ add({key: 'ar-repo', beat: 'B13', frame: 'browser', rect: R.TITLE, ...ar, page: 
   add({key: 'setup-folder', beat: 'B18', frame: 'browser', rect: R.SPLIT, ...repo, page: P.SetupRepoFolder, ev: {m: sw(b18, 'Anthropic')},
     cam: [{at: b18.from + 4, s: 1.12, a: 'crumbs', align: 'center', dur: 24}]});
   const b19 = B('B19');
-  add({key: 'setup-what', beat: 'B19', frame: 'browser', rect: R.SPLIT, ...repo, page: P.SetupWhatItDoes,
+  add({key: 'setup-what', beat: 'B19', frame: 'browser', rect: {x: 70, y: 340, w: 940, h: 690}, ...repo, page: P.SetupWhatItDoes,
     ev: {m: Math.max(b19.from + 4, sw(b19, 'сканирует')), skills: sw(b19, 'скиллы'), subagents: sw(b19, 'субагентов'), mcp: sw(b19, 'MCP-серверы')}});
-  const b20 = B('B20');
-  add({key: 'setup-how', beat: 'B20', frame: 'browser', rect: R.SPLIT, url: 'claude.com/marketplace/plugins/claude-code-setup',
-    tab: 'Claude Code Setup', page: P.SetupHowToUse, ev: {m: sw(b20, 'отсекает')},
-    cam: [{at: b20.from + 8, s: 1.1, a: 'para', align: 'center', dur: 24}]});
+  // B20 is FULLFACE in v3
 }
 // B21 topic list: fast upward scroll (1.2 s, ease-out)
 {
