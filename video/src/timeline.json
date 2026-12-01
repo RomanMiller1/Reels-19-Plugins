@@ -1,0 +1,2125 @@
+{
+ "fps": 30,
+ "beats": [
+  {
+   "id": "B01",
+   "block": "hook",
+   "layout": "SPLIT",
+   "anchor": "Это",
+   "t_approx": 0.0,
+   "header": {
+    "title": "25 плагинов для Claude",
+    "chip": "абсолютно бесплатно"
+   },
+   "card": {
+    "kind": "TopicPage",
+    "url": "github.com/topics/claude-code-plugin",
+    "tab": "claude-code-plugin · GitHub",
+    "content": {
+     "heading": "# claude-code-plugin",
+     "line": "Here are 18,692 public repositories matching this topic...",
+     "grid": [
+      18,
+      8
+     ]
+    }
+   },
+   "face": {
+    "intro": "resize-by-cursor",
+    "from_width_pct": 62,
+    "to_width_pct": 80,
+    "frames": 14
+   },
+   "sync": [
+    {
+     "word": "25",
+     "do": "grid squares start lighting accent in random order; exactly 25 lit by the word 'сейчас'",
+     "i": 1,
+     "t": 0.3
+    },
+    {
+     "word": "сейчас",
+     "do": "last square lights; brief scale pulse of the card 1.0→1.02→1.0",
+     "i": 9,
+     "t": 2.78
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -16
+    },
+    {
+     "file": "click.wav",
+     "at": "beat+2f",
+     "gain": -12
+    },
+    {
+     "file": "pop.wav",
+     "at": "header chip in",
+     "gain": -14
+    },
+    {
+     "file": "tick.wav",
+     "at": "every 2nd square lit",
+     "gain": -22
+    }
+   ],
+   "anchor_i": 0,
+   "t": 0.154,
+   "from": 0,
+   "to": 109
+  },
+  {
+   "id": "B02",
+   "block": "hook",
+   "layout": "HUB",
+   "anchor": "С ними",
+   "t_approx": 3.56,
+   "hub": {
+    "tiles": 25,
+    "center": "brand mark (ink) + 10-segment progress bar",
+    "fill_until_word": "лучше"
+   },
+   "sync": [
+    {
+     "word": "С ними",
+     "do": "card + face box scale 0.96 and fade out (8f); hub center springs in; tiles appear staggered 1f each",
+     "i": 10,
+     "t": 3.631
+    },
+    {
+     "word": "Claude",
+     "do": "tiles start lighting clockwise (accent fill, white icon) with a line drawn from center; progress bar fills in step",
+     "i": 12,
+     "t": 3.82
+    },
+    {
+     "word": "10",
+     "do": "caption keyword chip '10'",
+     "i": 15,
+     "t": 4.68
+    },
+    {
+     "word": "лучше",
+     "do": "all 25 lit; center mark switches ink→accent; chip '×10' pops at top-right of the center circle",
+     "i": 17,
+     "t": 5.1
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh_down.wav",
+     "at": "beat",
+     "gain": -16
+    },
+    {
+     "file": "pop_low.wav",
+     "at": "beat+3f",
+     "gain": -14
+    },
+    {
+     "file": "blip_01..12.wav",
+     "at": "every 2nd tile, ascending; restart from 01 after 12",
+     "gain": -18
+    },
+    {
+     "file": "riser.wav",
+     "at": "ends exactly on 'лучше'",
+     "gain": -18
+    },
+    {
+     "file": "impact.wav",
+     "at": "word 'лучше'",
+     "gain": -10
+    },
+    {
+     "file": "pop_high.wav",
+     "at": "×10 chip",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 10,
+   "t": 3.631,
+   "from": 109,
+   "to": 162
+  },
+  {
+   "id": "B03",
+   "block": "hook",
+   "layout": "FULLFACE",
+   "anchor": "и при этом",
+   "t_approx": 5.9,
+   "sync": [
+    {
+     "word": "бесплатны",
+     "do": "caption keyword chip 'бесплатны'",
+     "i": 24,
+     "t": 6.84
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -18
+    },
+    {
+     "file": "pop.wav",
+     "at": "word 'бесплатны'",
+     "gain": -12
+    }
+   ],
+   "anchor_i": 18,
+   "t": 5.4,
+   "from": 162,
+   "to": 231
+  },
+  {
+   "id": "B04",
+   "block": "p1",
+   "layout": "TITLE",
+   "anchor": "Плагин номер 1",
+   "t_approx": 8.2,
+   "header": {
+    "title": "Плагин номер",
+    "chip": "Один",
+    "chip_on_word": "1",
+    "chip_on_word_t": 8.22
+   },
+   "card": {
+    "kind": "ImageCard",
+    "url": "github.com/DietrichGebert/ponytail",
+    "tab": "GitHub - DietrichGebert/ponytail",
+    "image": "assets/ponytail_banner.png"
+   },
+   "name": {
+    "text": "Ponytail",
+    "on_word": "Ponytail",
+    "on_word_t": 8.74
+   },
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -16
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip in",
+     "gain": -12
+    },
+    {
+     "file": "pop_high.wav",
+     "at": "name in",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 25,
+   "t": 7.693,
+   "from": 231,
+   "to": 286
+  },
+  {
+   "id": "B05",
+   "block": "p1",
+   "layout": "SPLIT",
+   "anchor": "С ним Claude тратит",
+   "t_approx": 9.9,
+   "card": {
+    "kind": "PonytailBenchmark",
+    "url": "github.com/DietrichGebert/ponytail",
+    "tab": "GitHub - DietrichGebert/ponytail"
+   },
+   "sync": [
+    {
+     "word": "Claude",
+     "do": "slow zoom toward the stats row (1.0→1.35, 24f)",
+     "i": 31,
+     "t": 9.78
+    },
+    {
+     "word": "в 2 раза",
+     "do": "caption keyword chip 'в 2 раза'; marker on '−45% tokens' in the text line under the banner",
+     "i": 34,
+     "t": 10.8
+    },
+    {
+     "word": "токенов",
+     "do": "marker also on '−45%' tile inside the banner",
+     "i": 38,
+     "t": 11.62
+    }
+   ],
+   "sfx": [
+    {
+     "file": "zoom_in.wav",
+     "at": "word 'Claude'",
+     "gain": -18
+    },
+    {
+     "file": "marker.wav",
+     "at": "each marker",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 29,
+   "t": 9.539,
+   "from": 286,
+   "to": 385
+  },
+  {
+   "id": "B06",
+   "block": "p1",
+   "layout": "CARD",
+   "anchor": "не теряет",
+   "t_approx": 14.2,
+   "card": {
+    "kind": "PonytailHalfTheCode"
+   },
+   "sync": [
+    {
+     "word": "качестве",
+     "do": "zoom to the '98%' block",
+     "i": 45,
+     "t": 13.4
+    },
+    {
+     "word": "точности",
+     "do": "selection frame with handles snaps around '98%' + keyword chip 'точности'",
+     "i": 47,
+     "t": 13.96
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -18
+    },
+    {
+     "file": "click.wav",
+     "at": "selection frame",
+     "gain": -12
+    },
+    {
+     "file": "pop.wav",
+     "at": "word 'точности'",
+     "gain": -12
+    }
+   ],
+   "anchor_i": 42,
+   "t": 12.82,
+   "from": 385,
+   "to": 445
+  },
+  {
+   "id": "B07",
+   "block": "p2",
+   "layout": "TITLE",
+   "anchor": "Плагин номер 2",
+   "t_approx": 16.5,
+   "header": {
+    "title": "Плагин номер",
+    "chip": "Два",
+    "chip_on_word": "2",
+    "chip_on_word_t": 15.38
+   },
+   "card": {
+    "kind": "UnslopRepo",
+    "url": "github.com/heydamir/unslop",
+    "tab": "GitHub - heydamir/unslop"
+   },
+   "name": {
+    "text": "Unslop",
+    "on_word": "Unslop",
+    "on_word_t": 15.88
+   },
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -16
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip in",
+     "gain": -12
+    },
+    {
+     "file": "pop_high.wav",
+     "at": "name in",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 48,
+   "t": 14.827,
+   "from": 445,
+   "to": 499
+  },
+  {
+   "id": "B08",
+   "block": "p2",
+   "layout": "SPLIT",
+   "anchor": "С ним Claude делает",
+   "t_approx": 17.5,
+   "card": {
+    "kind": "SelectedImage",
+    "image": "assets/unslop_before.png",
+    "selection": true
+   },
+   "sync": [
+    {
+     "word": "страшненькие",
+     "do": "keyword chip 'страшненькие'; image does a 2-frame 1.0→1.03→1.0 bump",
+     "i": 57,
+     "t": 17.76
+    }
+   ],
+   "sfx": [
+    {
+     "file": "click.wav",
+     "at": "selection frame appears",
+     "gain": -12
+    },
+    {
+     "file": "pop.wav",
+     "at": "word 'страшненькие'",
+     "gain": -12
+    }
+   ],
+   "anchor_i": 52,
+   "t": 16.62,
+   "from": 499,
+   "to": 578
+  },
+  {
+   "id": "B09",
+   "block": "p2",
+   "layout": "CARD",
+   "anchor": "так, как будто",
+   "t_approx": 20.4,
+   "card": {
+    "kind": "SelectedImage",
+    "image": "assets/unslop_after.png",
+    "selection": true,
+    "transition_in": "wipe left→right over the before-image, 12f"
+   },
+   "sync": [
+    {
+     "word": "дизайнер",
+     "do": "keyword chip 'дизайнер'",
+     "i": 67,
+     "t": 21.34
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh_long.wav",
+     "at": "beat",
+     "gain": -16
+    },
+    {
+     "file": "pop.wav",
+     "at": "word 'дизайнер'",
+     "gain": -12
+    }
+   ],
+   "anchor_i": 60,
+   "t": 19.28,
+   "from": 578,
+   "to": 667
+  },
+  {
+   "id": "B10",
+   "block": "p3",
+   "layout": "TITLE",
+   "anchor": "Плагин номер 3",
+   "t_approx": 23.2,
+   "header": {
+    "title": "Плагин номер",
+    "chip": "Три",
+    "chip_on_word": "3",
+    "chip_on_word_t": 22.78
+   },
+   "card": {
+    "kind": "EgmRepo",
+    "url": "github.com/google/elephant-goldfish-model",
+    "tab": "GitHub - google/elephant-goldfish-model"
+   },
+   "name": {
+    "text": "Elephant-Goldfish\nModel",
+    "on_word": "Elephant",
+    "line2_on_word": "Model",
+    "on_word_t": 23.28,
+    "line2_on_word_t": 24.04
+   },
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -16
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip in",
+     "gain": -12
+    },
+    {
+     "file": "pop_high.wav",
+     "at": "name line 1 and line 2",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 68,
+   "t": 22.226,
+   "from": 667,
+   "to": 745
+  },
+  {
+   "id": "B11",
+   "block": "p3",
+   "layout": "SPLIT",
+   "anchor": "Он не даёт",
+   "t_approx": 25.5,
+   "card": {
+    "kind": "EgmRepo",
+    "scroll_to": "paragraph"
+   },
+   "sync": [
+    {
+     "word": "кривой",
+     "do": "keyword chip 'кривой'; marker on 'unstated assumptions and blind spots'",
+     "i": 79,
+     "t": 26.08
+    }
+   ],
+   "sfx": [
+    {
+     "file": "zoom_in.wav",
+     "at": "beat",
+     "gain": -18
+    },
+    {
+     "file": "marker.wav",
+     "at": "marker",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 74,
+   "t": 24.841,
+   "from": 745,
+   "to": 826
+  },
+  {
+   "id": "B12",
+   "block": "p3",
+   "layout": "CARD",
+   "anchor": "Им уже",
+   "t_approx": 27.5,
+   "card": {
+    "kind": "EgmSite",
+    "url": "egm.dev",
+    "tab": "Elephant-Goldfish Model"
+   },
+   "sync": [
+    {
+     "word": "тысячи",
+     "do": "cut to the browser URL bar of an EgmRepo card zoomed on 'google / elephant-goldfish-model' breadcrumb",
+     "i": 86,
+     "t": 28.32
+    },
+    {
+     "word": "Google",
+     "do": "marker on 'google' in the breadcrumb + keyword chip 'Google'",
+     "i": 88,
+     "t": 29.08
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -18
+    },
+    {
+     "file": "marker.wav",
+     "at": "marker",
+     "gain": -14
+    },
+    {
+     "file": "pop.wav",
+     "at": "word 'Google'",
+     "gain": -12
+    }
+   ],
+   "anchor_i": 83,
+   "t": 27.533,
+   "from": 826,
+   "to": 891
+  },
+  {
+   "id": "B13",
+   "block": "p4",
+   "layout": "TITLE",
+   "anchor": "Плагин номер 4",
+   "t_approx": 30.6,
+   "header": {
+    "title": "Плагин номер",
+    "chip": "Четыре",
+    "chip_on_word": "4",
+    "chip_on_word_t": 30.26
+   },
+   "card": {
+    "kind": "AgentReachRepo",
+    "url": "github.com/Panniantong/Agent-Reach",
+    "tab": "GitHub - Panniantong/Agent-Reach"
+   },
+   "name": {
+    "text": "Agent Reach",
+    "on_word": "Agent",
+    "on_word_t": 30.9
+   },
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -16
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip in",
+     "gain": -12
+    },
+    {
+     "file": "pop_high.wav",
+     "at": "name in",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 89,
+   "t": 29.713,
+   "from": 891,
+   "to": 955
+  },
+  {
+   "id": "B14",
+   "block": "p4",
+   "layout": "SPLIT",
+   "anchor": "Он вытаскивает",
+   "t_approx": 32.3,
+   "card": {
+    "kind": "AgentReachReadme",
+    "url": "github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md",
+    "tab": "Agent-Reach/README_en.md"
+   },
+   "sync": [
+    {
+     "word": "угодно",
+     "do": "keyword chip 'что угодно'; marker on 'reach the parts of the internet it can't reach on its own'",
+     "i": 98,
+     "t": 32.8
+    }
+   ],
+   "sfx": [
+    {
+     "file": "marker.wav",
+     "at": "marker",
+     "gain": -14
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip",
+     "gain": -12
+    }
+   ],
+   "anchor_i": 94,
+   "t": 31.842,
+   "from": 955,
+   "to": 993
+  },
+  {
+   "id": "B15",
+   "block": "p4",
+   "layout": "CARD",
+   "anchor": "с LinkedIn",
+   "t_approx": 33.8,
+   "card": {
+    "kind": "PlatformTable"
+   },
+   "sync": [
+    {
+     "word": "LinkedIn",
+     "do": "accent chip on cell 'linkedin'",
+     "i": 100,
+     "t": 33.18
+    },
+    {
+     "word": "Instagram",
+     "do": "accent chip on cell 'instagram'",
+     "i": 101,
+     "t": 34.04
+    },
+    {
+     "word": "X",
+     "do": "accent chip on cell 'twitter'",
+     "i": 102,
+     "t": 34.998
+    },
+    {
+     "word": "Reddit",
+     "do": "accent chip on cell 'reddit'",
+     "i": 104,
+     "t": 35.54
+    }
+   ],
+   "sfx": [
+    {
+     "file": "pop_high.wav",
+     "at": "each chip",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 99,
+   "t": 33.1,
+   "from": 993,
+   "to": 1091
+  },
+  {
+   "id": "B16",
+   "block": "p4",
+   "layout": "SPLIT",
+   "anchor": "не берёт",
+   "t_approx": 36.1,
+   "card": {
+    "kind": "AgentReachRepo",
+    "scroll_to": "about"
+   },
+   "sync": [
+    {
+     "word": "копейки",
+     "do": "keyword chip 'ни копейки'",
+     "i": 111,
+     "t": 36.88
+    },
+    {
+     "word": "API",
+     "do": "marker on 'zero API fees'",
+     "i": 113,
+     "t": 37.5
+    }
+   ],
+   "sfx": [
+    {
+     "file": "zoom_in.wav",
+     "at": "beat",
+     "gain": -18
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip",
+     "gain": -12
+    },
+    {
+     "file": "marker.wav",
+     "at": "marker",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 108,
+   "t": 36.38,
+   "from": 1091,
+   "to": 1143
+  },
+  {
+   "id": "B17",
+   "block": "p5",
+   "layout": "TITLE",
+   "anchor": "Плагин номер 5",
+   "t_approx": 38.0,
+   "header": {
+    "title": "Плагин номер",
+    "chip": "Пять",
+    "chip_on_word": "5",
+    "chip_on_word_t": 38.64
+   },
+   "card": {
+    "kind": "SetupMarketplace",
+    "url": "claude.com/marketplace/plugins/claude-code-setup",
+    "tab": "Claude Code Setup"
+   },
+   "name": {
+    "text": "Claude Code Setup",
+    "on_word": "Claude",
+    "on_word_t": 39.08
+   },
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -16
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip in",
+     "gain": -12
+    },
+    {
+     "file": "pop_high.wav",
+     "at": "name in",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 114,
+   "t": 38.11,
+   "from": 1143,
+   "to": 1198
+  },
+  {
+   "id": "B18",
+   "block": "p5",
+   "layout": "SPLIT",
+   "anchor": "Это официальный",
+   "t_approx": 40.1,
+   "card": {
+    "kind": "SetupRepoFolder",
+    "url": "github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup",
+    "tab": "claude-plugins-official"
+   },
+   "sync": [
+    {
+     "word": "Anthropic",
+     "do": "marker on 'anthropics / claude-plugins-official' + keyword chip 'Anthropic'",
+     "i": 124,
+     "t": 41.14
+    }
+   ],
+   "sfx": [
+    {
+     "file": "marker.wav",
+     "at": "marker",
+     "gain": -14
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip",
+     "gain": -12
+    }
+   ],
+   "anchor_i": 120,
+   "t": 39.943,
+   "from": 1198,
+   "to": 1257
+  },
+  {
+   "id": "B19",
+   "block": "p5",
+   "layout": "SPLIT",
+   "anchor": "Он сканирует",
+   "t_approx": 41.8,
+   "card": {
+    "kind": "SetupWhatItDoes"
+   },
+   "sync": [
+    {
+     "word": "сканирует",
+     "do": "marker on 'scan your codebase'",
+     "i": 126,
+     "t": 42.02
+    },
+    {
+     "word": "весь",
+     "do": "keyword chip 'весь'",
+     "i": 127,
+     "t": 42.52
+    },
+    {
+     "word": "скиллы",
+     "do": "accent chip on 'Skills'",
+     "i": 133,
+     "t": 44.2
+    },
+    {
+     "word": "субагентов",
+     "do": "accent chip on 'Subagents'",
+     "i": 134,
+     "t": 45.031
+    },
+    {
+     "word": "MCP-серверы",
+     "do": "accent chip on 'MCP Servers'",
+     "i": 136,
+     "t": 45.78
+    }
+   ],
+   "sfx": [
+    {
+     "file": "marker.wav",
+     "at": "marker",
+     "gain": -14
+    },
+    {
+     "file": "pop_high.wav",
+     "at": "each chip",
+     "gain": -14
+    }
+   ],
+   "anchor_i": 125,
+   "t": 41.898,
+   "from": 1257,
+   "to": 1399
+  },
+  {
+   "id": "B20",
+   "block": "p5",
+   "layout": "SPLIT",
+   "anchor": "именно под него",
+   "t_approx": 46.3,
+   "card": {
+    "kind": "SetupHowToUse"
+   },
+   "sync": [
+    {
+     "word": "отсекает",
+     "do": "marker on 'surface the top 1-2 highest-value recommendations per category'",
+     "i": 141,
+     "t": 47.84
+    },
+    {
+     "word": "лишнее",
+     "do": "keyword chip 'всё лишнее'",
+     "i": 143,
+     "t": 48.44
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -18
+    },
+    {
+     "file": "marker.wav",
+     "at": "marker",
+     "gain": -14
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip",
+     "gain": -12
+    }
+   ],
+   "anchor_i": 137,
+   "t": 46.62,
+   "from": 1399,
+   "to": 1476
+  },
+  {
+   "id": "B21",
+   "block": "end",
+   "layout": "CARD",
+   "anchor": "Ещё 20",
+   "t_approx": 49.1,
+   "card": {
+    "kind": "TopicList",
+    "url": "github.com/topics/claude-code-plugin",
+    "scroll": "fast upward scroll through repo cards, ease-out, 1.2s"
+   },
+   "sync": [
+    {
+     "word": "20",
+     "do": "keyword chip '20'",
+     "i": 145,
+     "t": 49.42
+    }
+   ],
+   "sfx": [
+    {
+     "file": "whoosh_long.wav",
+     "at": "beat",
+     "gain": -14
+    },
+    {
+     "file": "pop.wav",
+     "at": "chip",
+     "gain": -12
+    }
+   ],
+   "anchor_i": 144,
+   "t": 49.2,
+   "from": 1476,
+   "to": 1531
+  },
+  {
+   "id": "B22",
+   "block": "end",
+   "layout": "FULLFACE",
+   "anchor": "Поэтому",
+   "t_approx": 50.3,
+   "sync": [
+    {
+     "word": "пиши",
+     "do": "CTA mode: captions stop; line 'пиши в комментариях' (Inter Display Black, white) builds word by word",
+     "i": 156,
+     "t": 52.88
+    },
+    {
+     "word": "комментариях",
+     "do": "accent chip 'CLAUDE' springs in under the line",
+     "i": 158,
+     "t": 53.1
+    }
+   ],
+   "tail_hold_frames": 15,
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at": "beat",
+     "gain": -18
+    },
+    {
+     "file": "pop.wav",
+     "at": "word 'пиши'",
+     "gain": -12
+    },
+    {
+     "file": "ding.wav",
+     "at": "CLAUDE chip",
+     "gain": -12
+    },
+    {
+     "file": "sparkle.wav",
+     "at": "CLAUDE chip",
+     "gain": -16
+    }
+   ],
+   "anchor_i": 150,
+   "t": 51.025,
+   "from": 1531,
+   "to": null
+  }
+ ],
+ "words": [
+  {
+   "word": "Это",
+   "start": 0.154,
+   "end": 0.3,
+   "sentence": 0,
+   "src": "equal+onset"
+  },
+  {
+   "word": "25",
+   "start": 0.3,
+   "end": 0.76,
+   "sentence": 0,
+   "src": "equal"
+  },
+  {
+   "word": "лучших",
+   "start": 0.76,
+   "end": 1.24,
+   "sentence": 0,
+   "src": "equal"
+  },
+  {
+   "word": "плагинов",
+   "start": 1.24,
+   "end": 1.6,
+   "sentence": 0,
+   "src": "equal"
+  },
+  {
+   "word": "для",
+   "start": 1.6,
+   "end": 1.82,
+   "sentence": 0,
+   "src": "equal"
+  },
+  {
+   "word": "Claude",
+   "start": 1.82,
+   "end": 2.08,
+   "sentence": 0,
+   "src": "equal"
+  },
+  {
+   "word": "на",
+   "start": 2.08,
+   "end": 2.22,
+   "sentence": 0,
+   "src": "equal"
+  },
+  {
+   "word": "GitHub",
+   "start": 2.22,
+   "end": 2.4,
+   "sentence": 0,
+   "src": "equal"
+  },
+  {
+   "word": "прямо",
+   "start": 2.4,
+   "end": 2.78,
+   "sentence": 0,
+   "src": "equal"
+  },
+  {
+   "word": "сейчас.",
+   "start": 2.78,
+   "end": 3.18,
+   "sentence": 0,
+   "src": "equal"
+  },
+  {
+   "word": "С",
+   "start": 3.631,
+   "end": 3.74,
+   "sentence": 1,
+   "src": "equal+onset"
+  },
+  {
+   "word": "ними",
+   "start": 3.74,
+   "end": 3.82,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "Claude",
+   "start": 3.82,
+   "end": 4.16,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "работает",
+   "start": 4.16,
+   "end": 4.5,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "в",
+   "start": 4.5,
+   "end": 4.68,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "10",
+   "start": 4.68,
+   "end": 4.88,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "раз",
+   "start": 4.88,
+   "end": 5.1,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "лучше",
+   "start": 5.1,
+   "end": 5.4,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "и",
+   "start": 5.4,
+   "end": 5.66,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "при",
+   "start": 5.66,
+   "end": 5.84,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "этом",
+   "start": 5.84,
+   "end": 6.04,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "они",
+   "start": 6.04,
+   "end": 6.2,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "все",
+   "start": 6.2,
+   "end": 6.44,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "абсолютно",
+   "start": 6.44,
+   "end": 6.84,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "бесплатны.",
+   "start": 6.84,
+   "end": 7.5,
+   "sentence": 1,
+   "src": "equal"
+  },
+  {
+   "word": "Плагин",
+   "start": 7.693,
+   "end": 7.98,
+   "sentence": 2,
+   "src": "equal+onset"
+  },
+  {
+   "word": "номер",
+   "start": 7.98,
+   "end": 8.22,
+   "sentence": 2,
+   "src": "equal"
+  },
+  {
+   "word": "1.",
+   "start": 8.22,
+   "end": 8.46,
+   "sentence": 2,
+   "src": "equal"
+  },
+  {
+   "word": "Ponytail.",
+   "start": 8.74,
+   "end": 9.14,
+   "sentence": 3,
+   "src": "equal"
+  },
+  {
+   "word": "С",
+   "start": 9.539,
+   "end": 9.66,
+   "sentence": 4,
+   "src": "equal+onset"
+  },
+  {
+   "word": "ним",
+   "start": 9.66,
+   "end": 9.78,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "Claude",
+   "start": 9.78,
+   "end": 10.12,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "тратит",
+   "start": 10.12,
+   "end": 10.4,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "практически",
+   "start": 10.4,
+   "end": 10.8,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "в",
+   "start": 10.8,
+   "end": 11.04,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "2",
+   "start": 11.04,
+   "end": 11.22,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "раза",
+   "start": 11.22,
+   "end": 11.4,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "меньше",
+   "start": 11.4,
+   "end": 11.62,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "токенов",
+   "start": 11.62,
+   "end": 12.18,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "и",
+   "start": 12.438,
+   "end": 12.5,
+   "sentence": 4,
+   "src": "equal+onset"
+  },
+  {
+   "word": "при",
+   "start": 12.5,
+   "end": 12.66,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "этом",
+   "start": 12.66,
+   "end": 12.82,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "не",
+   "start": 12.82,
+   "end": 12.98,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "теряет",
+   "start": 12.98,
+   "end": 13.26,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "в",
+   "start": 13.26,
+   "end": 13.4,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "качестве",
+   "start": 13.4,
+   "end": 13.82,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "и",
+   "start": 13.82,
+   "end": 13.96,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "точности.",
+   "start": 13.96,
+   "end": 14.44,
+   "sentence": 4,
+   "src": "equal"
+  },
+  {
+   "word": "Плагин",
+   "start": 14.827,
+   "end": 15.12,
+   "sentence": 5,
+   "src": "equal+onset"
+  },
+  {
+   "word": "номер",
+   "start": 15.12,
+   "end": 15.38,
+   "sentence": 5,
+   "src": "equal"
+  },
+  {
+   "word": "2.",
+   "start": 15.38,
+   "end": 15.64,
+   "sentence": 5,
+   "src": "equal"
+  },
+  {
+   "word": "Unslop.",
+   "start": 15.88,
+   "end": 16.3,
+   "sentence": 6,
+   "src": "equal"
+  },
+  {
+   "word": "С",
+   "start": 16.62,
+   "end": 16.74,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "ним",
+   "start": 16.74,
+   "end": 16.86,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "Claude",
+   "start": 16.86,
+   "end": 17.22,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "делает",
+   "start": 17.22,
+   "end": 17.44,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "твои",
+   "start": 17.44,
+   "end": 17.76,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "страшненькие",
+   "start": 17.76,
+   "end": 18.3,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "вайб-код",
+   "start": 18.3,
+   "end": 18.7,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "приложения",
+   "start": 18.7,
+   "end": 19.28,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "так,",
+   "start": 19.28,
+   "end": 19.86,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "как",
+   "start": 19.96,
+   "end": 20.04,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "будто",
+   "start": 20.04,
+   "end": 20.24,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "бы",
+   "start": 20.24,
+   "end": 20.38,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "их",
+   "start": 20.38,
+   "end": 20.46,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "сделал",
+   "start": 20.46,
+   "end": 20.7,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "профессиональный",
+   "start": 20.7,
+   "end": 21.34,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "дизайнер.",
+   "start": 21.34,
+   "end": 21.92,
+   "sentence": 7,
+   "src": "equal"
+  },
+  {
+   "word": "Плагин",
+   "start": 22.226,
+   "end": 22.54,
+   "sentence": 8,
+   "src": "equal+onset"
+  },
+  {
+   "word": "номер",
+   "start": 22.54,
+   "end": 22.78,
+   "sentence": 8,
+   "src": "equal"
+  },
+  {
+   "word": "3.",
+   "start": 22.78,
+   "end": 22.98,
+   "sentence": 8,
+   "src": "equal"
+  },
+  {
+   "word": "Elephant",
+   "start": 23.28,
+   "end": 23.56,
+   "sentence": 9,
+   "src": "equal"
+  },
+  {
+   "word": "Goldfish",
+   "start": 23.56,
+   "end": 24.04,
+   "sentence": 9,
+   "src": "equal"
+  },
+  {
+   "word": "Model.",
+   "start": 24.04,
+   "end": 24.42,
+   "sentence": 9,
+   "src": "equal"
+  },
+  {
+   "word": "Он",
+   "start": 24.841,
+   "end": 24.98,
+   "sentence": 10,
+   "src": "equal+onset"
+  },
+  {
+   "word": "не",
+   "start": 24.98,
+   "end": 25.12,
+   "sentence": 10,
+   "src": "equal"
+  },
+  {
+   "word": "даёт",
+   "start": 25.12,
+   "end": 25.34,
+   "sentence": 10,
+   "src": "equal"
+  },
+  {
+   "word": "писать",
+   "start": 25.34,
+   "end": 25.66,
+   "sentence": 10,
+   "src": "equal"
+  },
+  {
+   "word": "нейросети",
+   "start": 25.66,
+   "end": 26.08,
+   "sentence": 10,
+   "src": "equal"
+  },
+  {
+   "word": "кривой",
+   "start": 26.08,
+   "end": 26.54,
+   "sentence": 10,
+   "src": "equal"
+  },
+  {
+   "word": "и",
+   "start": 26.54,
+   "end": 26.72,
+   "sentence": 10,
+   "src": "equal"
+  },
+  {
+   "word": "сырой",
+   "start": 26.72,
+   "end": 26.98,
+   "sentence": 10,
+   "src": "equal"
+  },
+  {
+   "word": "код.",
+   "start": 26.98,
+   "end": 27.28,
+   "sentence": 10,
+   "src": "equal"
+  },
+  {
+   "word": "Им",
+   "start": 27.533,
+   "end": 27.64,
+   "sentence": 11,
+   "src": "equal+onset"
+  },
+  {
+   "word": "уже",
+   "start": 27.64,
+   "end": 27.82,
+   "sentence": 11,
+   "src": "equal"
+  },
+  {
+   "word": "пользуются",
+   "start": 27.82,
+   "end": 28.32,
+   "sentence": 11,
+   "src": "equal"
+  },
+  {
+   "word": "тысячи",
+   "start": 28.32,
+   "end": 28.7,
+   "sentence": 11,
+   "src": "equal"
+  },
+  {
+   "word": "инженеров",
+   "start": 28.7,
+   "end": 29.08,
+   "sentence": 11,
+   "src": "equal"
+  },
+  {
+   "word": "Google.",
+   "start": 29.08,
+   "end": 29.34,
+   "sentence": 11,
+   "src": "equal"
+  },
+  {
+   "word": "Плагин",
+   "start": 29.713,
+   "end": 30.0,
+   "sentence": 12,
+   "src": "equal+onset"
+  },
+  {
+   "word": "номер",
+   "start": 30.0,
+   "end": 30.26,
+   "sentence": 12,
+   "src": "equal"
+  },
+  {
+   "word": "4.",
+   "start": 30.26,
+   "end": 30.54,
+   "sentence": 12,
+   "src": "equal"
+  },
+  {
+   "word": "Agent",
+   "start": 30.9,
+   "end": 31.1,
+   "sentence": 13,
+   "src": "equal"
+  },
+  {
+   "word": "Reach.",
+   "start": 31.1,
+   "end": 31.44,
+   "sentence": 13,
+   "src": "equal"
+  },
+  {
+   "word": "Он",
+   "start": 31.842,
+   "end": 31.94,
+   "sentence": 14,
+   "src": "equal+onset"
+  },
+  {
+   "word": "вытаскивает",
+   "start": 31.94,
+   "end": 32.46,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "всё",
+   "start": 32.46,
+   "end": 32.62,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "что",
+   "start": 32.68,
+   "end": 32.8,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "угодно",
+   "start": 32.8,
+   "end": 33.1,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "с",
+   "start": 33.1,
+   "end": 33.18,
+   "sentence": 14,
+   "src": "split"
+  },
+  {
+   "word": "LinkedIn,",
+   "start": 33.18,
+   "end": 33.96,
+   "sentence": 14,
+   "src": "split"
+  },
+  {
+   "word": "Instagram,",
+   "start": 34.04,
+   "end": 34.62,
+   "sentence": 14,
+   "src": "replace"
+  },
+  {
+   "word": "X",
+   "start": 34.998,
+   "end": 35.16,
+   "sentence": 14,
+   "src": "equal+onset"
+  },
+  {
+   "word": "и",
+   "start": 35.16,
+   "end": 35.54,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "Reddit",
+   "start": 35.54,
+   "end": 35.8,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "и",
+   "start": 35.8,
+   "end": 36.06,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "при",
+   "start": 36.06,
+   "end": 36.2,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "этом",
+   "start": 36.2,
+   "end": 36.38,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "не",
+   "start": 36.38,
+   "end": 36.52,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "берёт",
+   "start": 36.52,
+   "end": 36.76,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "ни",
+   "start": 36.76,
+   "end": 36.88,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "копейки",
+   "start": 36.88,
+   "end": 37.32,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "за",
+   "start": 37.32,
+   "end": 37.5,
+   "sentence": 14,
+   "src": "equal"
+  },
+  {
+   "word": "API.",
+   "start": 37.5,
+   "end": 37.74,
+   "sentence": 14,
+   "src": "replace"
+  },
+  {
+   "word": "Плагин",
+   "start": 38.11,
+   "end": 38.4,
+   "sentence": 15,
+   "src": "equal+onset"
+  },
+  {
+   "word": "номер",
+   "start": 38.4,
+   "end": 38.64,
+   "sentence": 15,
+   "src": "equal"
+  },
+  {
+   "word": "5.",
+   "start": 38.64,
+   "end": 38.86,
+   "sentence": 15,
+   "src": "equal"
+  },
+  {
+   "word": "Claude",
+   "start": 39.08,
+   "end": 39.22,
+   "sentence": 16,
+   "src": "equal"
+  },
+  {
+   "word": "Code",
+   "start": 39.22,
+   "end": 39.442,
+   "sentence": 16,
+   "src": "spread"
+  },
+  {
+   "word": "Setup.",
+   "start": 39.442,
+   "end": 39.72,
+   "sentence": 16,
+   "src": "spread"
+  },
+  {
+   "word": "Это",
+   "start": 39.943,
+   "end": 40.1,
+   "sentence": 17,
+   "src": "equal+onset"
+  },
+  {
+   "word": "официальный",
+   "start": 40.1,
+   "end": 40.58,
+   "sentence": 17,
+   "src": "equal"
+  },
+  {
+   "word": "плагин",
+   "start": 40.58,
+   "end": 41.0,
+   "sentence": 17,
+   "src": "equal"
+  },
+  {
+   "word": "от",
+   "start": 41.0,
+   "end": 41.14,
+   "sentence": 17,
+   "src": "equal"
+  },
+  {
+   "word": "Anthropic.",
+   "start": 41.14,
+   "end": 41.54,
+   "sentence": 17,
+   "src": "replace"
+  },
+  {
+   "word": "Он",
+   "start": 41.898,
+   "end": 42.02,
+   "sentence": 18,
+   "src": "equal+onset"
+  },
+  {
+   "word": "сканирует",
+   "start": 42.02,
+   "end": 42.52,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "весь",
+   "start": 42.52,
+   "end": 42.68,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "твой",
+   "start": 42.68,
+   "end": 42.86,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "проект",
+   "start": 42.86,
+   "end": 43.2,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "и",
+   "start": 43.2,
+   "end": 43.4,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "подбирает",
+   "start": 43.4,
+   "end": 43.84,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "лучшие",
+   "start": 43.84,
+   "end": 44.2,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "скиллы,",
+   "start": 44.2,
+   "end": 44.66,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "субагентов",
+   "start": 45.031,
+   "end": 45.56,
+   "sentence": 18,
+   "src": "replace+onset"
+  },
+  {
+   "word": "и",
+   "start": 45.56,
+   "end": 45.78,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "MCP-серверы",
+   "start": 45.78,
+   "end": 46.62,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "именно",
+   "start": 46.62,
+   "end": 46.82,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "под",
+   "start": 46.82,
+   "end": 47.18,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "него",
+   "start": 47.18,
+   "end": 47.38,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "и",
+   "start": 47.38,
+   "end": 47.84,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "отсекает",
+   "start": 47.84,
+   "end": 48.28,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "всё",
+   "start": 48.28,
+   "end": 48.44,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "лишнее.",
+   "start": 48.44,
+   "end": 48.86,
+   "sentence": 18,
+   "src": "equal"
+  },
+  {
+   "word": "Ещё",
+   "start": 49.2,
+   "end": 49.42,
+   "sentence": 19,
+   "src": "equal"
+  },
+  {
+   "word": "20",
+   "start": 49.42,
+   "end": 49.74,
+   "sentence": 19,
+   "src": "equal"
+  },
+  {
+   "word": "сюда",
+   "start": 49.74,
+   "end": 50.02,
+   "sentence": 19,
+   "src": "equal"
+  },
+  {
+   "word": "просто",
+   "start": 50.02,
+   "end": 50.26,
+   "sentence": 19,
+   "src": "equal"
+  },
+  {
+   "word": "не",
+   "start": 50.26,
+   "end": 50.46,
+   "sentence": 19,
+   "src": "equal"
+  },
+  {
+   "word": "влезли.",
+   "start": 50.46,
+   "end": 50.86,
+   "sentence": 19,
+   "src": "equal"
+  },
+  {
+   "word": "Поэтому",
+   "start": 51.025,
+   "end": 51.24,
+   "sentence": 20,
+   "src": "equal+onset"
+  },
+  {
+   "word": "если",
+   "start": 51.24,
+   "end": 51.42,
+   "sentence": 20,
+   "src": "equal"
+  },
+  {
+   "word": "хочешь",
+   "start": 51.42,
+   "end": 51.7,
+   "sentence": 20,
+   "src": "equal"
+  },
+  {
+   "word": "получить",
+   "start": 51.7,
+   "end": 52.04,
+   "sentence": 20,
+   "src": "equal"
+  },
+  {
+   "word": "полный",
+   "start": 52.04,
+   "end": 52.48,
+   "sentence": 20,
+   "src": "equal"
+  },
+  {
+   "word": "список,",
+   "start": 52.48,
+   "end": 52.82,
+   "sentence": 20,
+   "src": "equal"
+  },
+  {
+   "word": "пиши",
+   "start": 52.88,
+   "end": 53.04,
+   "sentence": 20,
+   "src": "equal"
+  },
+  {
+   "word": "в",
+   "start": 53.04,
+   "end": 53.1,
+   "sentence": 20,
+   "src": "equal"
+  },
+  {
+   "word": "комментариях",
+   "start": 53.1,
+   "end": 53.66,
+   "sentence": 20,
+   "src": "equal"
+  },
+  {
+   "word": "Claude.",
+   "start": 54.144,
+   "end": 54.36,
+   "sentence": 20,
+   "src": "replace+onset"
+  }
+ ]
+}
