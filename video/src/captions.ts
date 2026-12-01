@@ -1,7 +1,12 @@
 import {beats, Beat, sec, wordF, words} from './timeline';
 
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]/gu, '');
-export const display = (w: string) => w.replace(/[.,!?;:]+$/u, '');
+// on-screen wording that differs from the spoken word (requested by the author)
+const ON_SCREEN: Record<string, string> = {'бесплатны': 'бесплатные'};
+export const display = (w: string) => {
+  const t = w.replace(/[.,!?;:]+$/u, '');
+  return ON_SCREEN[t] ?? t;
+};
 const endsPhrase = (w: string) => /[.,!?;:—]$/u.test(w);
 
 export type Kw = {from: number; to: number; text: string; beat: string; word: string};

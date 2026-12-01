@@ -13,11 +13,24 @@ ffmpeg -sseof -0.2 -i public/source.mp4 -update 1 -q:v 2 public/last_frame.jpg
 # 2. word timing (public/whisper_raw.json = faster-whisper small, word_timestamps, initial_prompt = script.txt)
 python3 ../tools/match_words.py public/whisper_raw.json ../script.txt public/source.mp4 > public/words.json
 python3 ../tools/resolve_beats.py ../beats.json public/words.json > src/timeline.json
-# 3. stills (one per beat, 0.5 s in) + cover, then the render and the §11 checks
+# 3. head-over-the-frame matte (MediaPipe selfie_multiclass_256x256 via LiteRT: pip install ai-edge-litert opencv-python)
+curl -o ../tools/models/selfie_multiclass_256x256.tflite --create-dirs \
+  https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite
+python3 ../tools/head_matte.py public/source.mp4 ../tools/models/selfie_multiclass_256x256.tflite public/head_matte.webm
+# 4. stills (one per beat, 0.5 s in) + cover, then the render and the §11 checks
 node scripts/stills.mjs
 npx remotion render Reel out/reel.mp4 --codec h264 --crf 16 --audio-bitrate 320k --pixel-format yuv420p
 ./scripts/check.sh
 ```
+
+## Layout v2 (author's notes after the first cut)
+
+- Everything sits higher: card y 160–790, caption / plugin name at y 848, face box y 980–1500 — clear of the
+  Instagram name / caption overlay at the bottom. The head comes out over the top edge of the face box.
+- The face box stays on screen from B04 to B21 (TITLE and CARD beats included) instead of sliding in and out
+  for every beat; it appears only twice (B01, B04) and leaves for the hub and the two FULLFACE beats.
+- On screen «бесплатны» reads «бесплатные» (`ON_SCREEN` in `src/captions.ts`).
+- Caption keyword chips: words appear as plain text, the chip wipes over the phrase on its last word.
 
 ## Map of the code
 

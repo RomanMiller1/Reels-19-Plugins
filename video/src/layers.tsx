@@ -17,7 +17,8 @@ export const SourceFrame: React.FC<{f: number; style: React.CSSProperties}> = ({
   );
 
 /* ---------------- 5.4 Captions ---------------- */
-const CAP_Y: Record<string, number> = {SPLIT: 1068, HUB: 1410, CARD: 1410, FULLFACE: 1380};
+// v2 layout: everything sits higher, away from the Instagram name / caption overlay at the bottom
+export const CAP_Y: Record<string, number> = {SPLIT: 848, CARD: 848, TITLE: 848, HUB: 1350, FULLFACE: 1300};
 const CAP_SIZE = 76;
 const CAP_MAX_W = 800; // centred at 540 → stays inside the safe zone x 60–940
 
@@ -41,15 +42,31 @@ export const Captions: React.FC<{f: number}> = ({f}) => {
   for (let i = ch.from; i <= ch.to; i++) {
     const kw = ch.kw.find((k) => k.from === i);
     if (kw) {
-      const inner: React.ReactNode[] = [];
-      for (let q = kw.from; q <= kw.to; q++) inner.push(wordEl(q), q < kw.to ? ' ' : null);
-      const at = wordF(kw.from) - LEAD;
+      // v2: the words appear as plain caption text; on the LAST word of the phrase the accent chip wipes over them
+      // (padding is reserved from the start, so nothing jumps and there is never an empty box)
+      const inner = (c?: string) => {
+        const out: React.ReactNode[] = [];
+        for (let q = kw.from; q <= kw.to; q++) {
+          // inside the chip the words are fully drawn: the wipe itself writes them in
+          out.push(c ? <span key={q} style={{display: 'inline-block'}}>{display(words[q].word)}</span> : wordEl(q));
+          if (q < kw.to) out.push(<span key={'g' + q} style={{display: 'inline-block', width: size * 0.26}} />);
+        }
+        return <span style={{color: c}}>{out}</span>;
+      };
+      const at = wordF(kw.to) - LEAD;
+      const p = easeOutCubic(lin(f, at, at + 6));
+      const padY = Math.round(size * 0.13 + 3);
+      const padX = Math.round(size * 0.3);
       parts.push(
-        f >= at ? (
-          <Chip key={'k' + i} text={<>{inner}</>} size={size} f={f} at={at} style={{boxShadow: full ? '0 4px 24px rgba(0,0,0,.25)' : undefined}} />
-        ) : (
-          <span key={'k' + i}>{inner}</span>
-        ),
+        <span key={'k' + i} style={{position: 'relative', display: 'inline-block', padding: `${padY}px ${padX}px`}}>
+          {inner()}
+          {f >= at && (
+            <span style={{position: 'absolute', inset: 0, padding: `${padY}px ${padX}px`, background: C.accent, color: C.white, borderRadius: 12,
+              textShadow: 'none', boxShadow: full ? '0 4px 24px rgba(0,0,0,.25)' : undefined, clipPath: `inset(0 ${(1 - p) * 100}% 0 0 round 12px)`}}>
+              {inner(C.white)}
+            </span>
+          )}
+        </span>,
       );
       i = kw.to;
     } else parts.push(wordEl(i));
@@ -91,7 +108,7 @@ export const Cta: React.FC<{f: number}> = ({f}) => {
   const size = fitFontSize(lineText, "'Inter Display'", 900, 80, 800);
   return (
     <>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1240, transform: 'translateY(-50%)', textAlign: 'center', fontFamily: DISPLAY,
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1180, transform: 'translateY(-50%)', textAlign: 'center', fontFamily: DISPLAY,
         fontWeight: 900, fontSize: size, color: C.white, textShadow: '0 4px 24px rgba(0,0,0,.45)', letterSpacing: '-0.01em', whiteSpace: 'nowrap'}}>
         {line.map((i, n) => {
           const p = easeOutCubic(lin(f, wordF(i), wordF(i) + 4));
@@ -103,7 +120,7 @@ export const Cta: React.FC<{f: number}> = ({f}) => {
         })}
       </div>
       {f >= chipAt && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 1352, transform: `translateY(-50%) scale(${0.6 + 0.4 * sp})`, display: 'flex',
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1292, transform: `translateY(-50%) scale(${0.6 + 0.4 * sp})`, display: 'flex',
           justifyContent: 'center', transformOrigin: '540px 50%'}}>
           <Chip text="CLAUDE" size={92} f={f} at={chipAt} style={{boxShadow: '0 8px 30px rgba(0,0,0,.3)'}} />
         </div>
@@ -113,14 +130,19 @@ export const Cta: React.FC<{f: number}> = ({f}) => {
 };
 
 /* ---------------- 5.5 FaceBox ---------------- */
-const FACE = {x: 108, y: 1340, w: 864, h: 600};
-const CROP_Y = 420; // window 1080×750 from this y in the source, scaled 0.8
+export const FACE = {x: 108, y: 980, w: 864, h: 520};
+const K = 0.92; // source scale inside the box
+const SRC_TOP = 474; // frame y of the source's top row → head top (src ≈479) lands at ≈915, ~65 px above the box
+// head strip from tools/head_matte.py: source rows 400..576 with alpha
+const STRIP_Y0 = 400;
+const STRIP_H = 176;
+const FACE_LAYOUTS = ['SPLIT', 'TITLE', 'CARD'];
 
 type Run = {from: number; to: number; next?: Beat};
 const runs: Run[] = [];
 for (const b of beats) {
   const last = runs[runs.length - 1];
-  if (b.layout !== 'SPLIT') continue;
+  if (!FACE_LAYOUTS.includes(b.layout)) continue;
   if (last && last.to === b.from) last.to = b.to!;
   else runs.push({from: b.from, to: b.to!});
 }
@@ -158,15 +180,27 @@ export const FaceBox: React.FC<{f: number}> = ({f}) => {
       cursor = <Cursor x={hx + 4 + 60 * leave} y={hy + 6 + 120 * leave} o={1 - leave} pressed={f >= grab && f < grab + 15} />;
     }
   }
-  const vw = 1080 * 0.8;
+  const vw = 1080 * K;
+  const vx = (w - vw) / 2;
+  const vy = SRC_TOP - FACE.y;
+  const stripTop = vy + STRIP_Y0 * K;
+  const stripH = STRIP_H * K;
+  const cutAt = 4; // the head covers the top border line
   return (
     <>
       <div style={{position: 'absolute', left: FACE.x, top: FACE.y + dy, width: w, height: FACE.h, opacity: o, transform: `scale(${s})`}}>
         <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#111'}}>
-          <SourceFrame f={f} style={{position: 'absolute', left: (w - vw) / 2, top: -CROP_Y * 0.8, width: vw, height: 1920 * 0.8}} />
+          <SourceFrame f={f} style={{position: 'absolute', left: vx, top: vy, width: vw, height: 1920 * K}} />
         </div>
         <div style={{position: 'absolute', inset: -1.5, border: `3px solid ${C.accent}`}} />
         <Handles w={w} h={FACE.h} />
+        {/* level 2: the head comes out over the top edge of the frame */}
+        {f < SRC_FRAMES && (
+          <div style={{position: 'absolute', left: vx, top: stripTop, width: vw, height: stripH,
+            clipPath: `inset(0 ${Math.max(0, vx + vw - w) + 0}px ${stripTop + stripH - cutAt}px ${Math.max(0, -vx)}px)`}}>
+            <OffthreadVideo src={staticFile('head_matte.webm')} transparent muted style={{width: vw, height: stripH, display: 'block'}} />
+          </div>
+        )}
       </div>
       {cursor}
     </>
@@ -184,7 +218,7 @@ export const hubTimes = (): HubT => {
 };
 export const tileLitAt = (k: number, t: HubT) => t.lit0 + ((t.lit1 - t.lit0) * k) / 24;
 
-export const Hub: React.FC<{f: number; t: HubT; cx?: number; cy?: number; still?: boolean}> = ({f, t, cx = 540, cy = 878, still}) => {
+export const Hub: React.FC<{f: number; t: HubT; cx?: number; cy?: number; still?: boolean}> = ({f, t, cx = 540, cy = 820, still}) => {
   const R = 410;
   const cIn = still ? 1 : spr(f - t.start, {damping: 14, stiffness: 170});
   const litCount = TILE_IDX.filter((k) => still || f >= tileLitAt(k, t)).length;
@@ -262,7 +296,7 @@ export const HookHeader: React.FC<{f: number}> = ({f}) => {
   if (f >= b2.to!) return null; // hard cut into FULLFACE
   const p = spr(f - b2.from, {damping: 26, stiffness: 170, mass: 1});
   return (
-    <Header f={f} title={b1.header!.title} chip={b1.header!.chip} titleAt={0} chipAt={0} instant titleY={lerp(200, 296, p)} chipY={lerp(272, 378, p)} />
+    <Header f={f} title={b1.header!.title} chip={b1.header!.chip} titleAt={0} chipAt={0} instant titleY={lerp(236, 236, p)} chipY={lerp(314, 314, p)} />
   );
 };
 
@@ -275,32 +309,30 @@ export const TitleLayer: React.FC<{f: number}> = ({f}) => {
   const chipAt = sec(b.header!.chip_on_word_t!) - LEAD;
   const lines = b.name!.text.split('\n');
   const lineAt = [sec(b.name!.on_word_t), b.name!.line2_on_word_t !== undefined ? sec(b.name!.line2_on_word_t) : sec(b.name!.on_word_t)];
-  // one line if it fits 800 px at 96, else the given break / shrink
-  let shown = lines;
-  let size = 96;
-  if (lines.length === 1 && fitFontSize(lines[0], "'Inter Display'", 900, 96, 800) < 96) {
-    const ws = lines[0].split(' ');
-    shown = [ws.slice(0, -1).join(' '), ws[ws.length - 1]];
-  }
-  size = Math.min(...shown.map((l) => fitFontSize(l, "'Inter Display'", 900, 96, 800)));
-  const top = 1165 - ((shown.length - 1) * size * 1.02) / 2;
+  // v2: the name sits in the caption slot on one line (parts of a two-part name still appear on their own words)
+  const size = fitFontSize(lines.join(' '), "'Inter Display'", 900, 88, 800, -0.015);
+  const at0 = lineAt[0];
+  const p = easeOutCubic(lin(f, at0, at0 + 6));
+  const sc = f < at0 + 6 ? lerp(1, 1.04, p) : 1 + 0.04 * (1 - easeOutCubic(lin(f, at0 + 6, at0 + 12)));
   return (
-    <div style={{position: 'absolute', inset: 0, opacity: ex.o, transform: `scale(${ex.s})`, transformOrigin: '540px 700px'}}>
-      <Header f={f} title={b.header!.title} chip={b.header!.chip} titleAt={b.from} chipAt={Math.max(chipAt, b.from + 4)} titleY={270} chipY={352} />
-      {shown.map((l, n) => {
-        const at = lines.length > 1 ? lineAt[n] : lineAt[0];
-        if (f < at) return null;
-        const p = easeOutCubic(lin(f, at, at + 6));
-        const os = f < at + 6 ? 1 : 1 + 0.04 * (1 - easeOutCubic(lin(f, at + 6, at + 12)));
-        const sc = f < at + 6 ? lerp(1, 1.04, p) : os;
-        return (
-          <div key={n} style={{position: 'absolute', left: 0, right: 0, top: top + n * size * 1.02, transform: `translateY(-50%) translateY(${24 * (1 - p)}px) scale(${sc})`,
-            opacity: p, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 900, fontSize: size, color: C.ink, lineHeight: 1, letterSpacing: '-0.015em',
-            whiteSpace: 'nowrap'}}>
-            {l}
-          </div>
-        );
-      })}
+    <div style={{position: 'absolute', inset: 0, opacity: ex.o, transform: `scale(${ex.s})`, transformOrigin: '540px 560px'}}>
+      <Header f={f} title={b.header!.title} chip={b.header!.chip} titleAt={b.from} chipAt={Math.max(chipAt, b.from + 4)} titleY={236} chipY={314} />
+      {f >= at0 && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: CAP_Y.TITLE, transform: `translateY(-50%) translateY(${24 * (1 - p)}px) scale(${sc})`,
+          opacity: p, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 900, fontSize: size, color: C.ink, lineHeight: 1, letterSpacing: '-0.015em',
+          whiteSpace: 'nowrap'}}>
+          {lines.map((l, n) => {
+            const at = lineAt[n];
+            const q = easeOutCubic(lin(f, at, at + 6));
+            return (
+              <span key={n} style={{display: 'inline-block', opacity: n === 0 ? 1 : q, transform: n === 0 ? undefined : `translateY(${24 * (1 - q)}px)`,
+                marginLeft: n ? size * 0.26 : 0}}>
+                {l}
+              </span>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };

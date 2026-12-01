@@ -68,16 +68,15 @@ export const Canvas: React.FC<{f: number}> = ({f}) => {
 export const Chip: React.FC<{text: React.ReactNode; size: number; f: number; at: number; style?: React.CSSProperties; instant?: boolean}> = ({
   text, size, f, at, style, instant,
 }) => {
-  const p = instant ? 1 : spr(f - at, {damping: 12, stiffness: 220, mass: 1});
-  const textO = instant ? 1 : clamp01((f - at - 2) / 2);
-  const clip = clamp01(p);
-  const over = Math.max(1, p);
+  // v2: background and text are revealed together by one left→right wipe (no empty box, no overshoot stretch),
+  // with a small settle in scale
+  const p = instant ? 1 : easeOutCubic(lin(f, at, at + 6));
+  const s = instant ? 1 : 0.92 + 0.08 * spr(f - at, {damping: 16, stiffness: 260, mass: 0.8});
   return (
     <div style={{position: 'relative', display: 'inline-block', padding: `${Math.round(size * 0.13 + 3)}px ${Math.round(size * 0.3)}px`, fontFamily: DISPLAY, fontWeight: 900,
-      fontSize: size, lineHeight: 1.05, color: C.white, whiteSpace: 'nowrap', ...style}}>
-      <div style={{position: 'absolute', inset: 0, background: C.accent, borderRadius: 12, transformOrigin: 'left center',
-        transform: `scaleX(${over})`, clipPath: `inset(0 ${(1 - clip) * 100}% 0 0 round 12px)`}} />
-      <span style={{position: 'relative', opacity: textO}}>{text}</span>
+      fontSize: size, lineHeight: 1.05, color: C.white, whiteSpace: 'nowrap', borderRadius: 12, background: C.accent,
+      clipPath: p < 1 ? `inset(0 ${(1 - p) * 100}% 0 0 round 12px)` : undefined, transform: `scale(${s})`, transformOrigin: 'left center', ...style}}>
+      <span style={{position: 'relative'}}>{text}</span>
     </div>
   );
 };

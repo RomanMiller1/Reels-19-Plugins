@@ -52,22 +52,24 @@ const TopicHead: React.FC<{size?: number}> = ({size = 40}) => (
 );
 
 export const TopicPage: React.FC<PageProps> = ({f, ev}) => {
+  const sq = 18;
+  const gap = 6;
   const a = e(ev, 'g0');
   const b = e(ev, 'g1');
   const litAt = (k: number) => a + ((b - a) * k) / 24;
   const lit = new Map<number, number>();
   TOPIC_ORDER.forEach((cell, k) => lit.set(cell, litAt(k)));
   return (
-    <div style={page}>
-      <TopicHead />
-      <div style={{fontSize: 24, color: C.graphite, marginTop: 26}}>Here are 18,692 public repositories matching this topic...</div>
-      <div style={{display: 'grid', gridTemplateColumns: 'repeat(18, 26px)', gap: 8, justifyContent: 'center', marginTop: 34}}>
+    <div style={{...page, paddingTop: 22, paddingBottom: 0}}>
+      <TopicHead size={32} />
+      <div style={{fontSize: 23, color: C.graphite, marginTop: 14}}>Here are 18,692 public repositories matching this topic...</div>
+      <div style={{display: 'grid', gridTemplateColumns: `repeat(18, ${sq}px)`, gap, justifyContent: 'center', marginTop: 18}}>
         {Array.from({length: 18 * 8}, (_, i) => {
           const t = lit.get(i);
           const on = t !== undefined && f >= t;
           const p = on ? spr(f - t!, {damping: 10, stiffness: 260}) : 0;
           return (
-            <div key={i} style={{width: 26, height: 26, borderRadius: 5, background: on ? C.accent : GH.empty,
+            <div key={i} style={{width: sq, height: sq, borderRadius: 4, background: on ? C.accent : GH.empty,
               transform: `scale(${on ? 0.6 + 0.4 * p : 1})`}} />
           );
         })}
@@ -77,11 +79,14 @@ export const TopicPage: React.FC<PageProps> = ({f, ev}) => {
 };
 
 /* ---------------- B04 Ponytail banner image ---------------- */
-export const PonytailImage: React.FC<PageProps> = ({vh}) => (
-  <div style={centered(vh)}>
-    <Img src={staticFile('assets/ponytail_banner.png')} style={{width: 820, height: (820 * 545) / 1449, borderRadius: 10, display: 'block'}} />
-  </div>
-);
+export const PonytailImage: React.FC<PageProps> = ({vh}) => {
+  const w = Math.min(820, ((vh - 36) * 1449) / 545);
+  return (
+    <div style={{...centered(vh), padding: 18, alignItems: 'center'}}>
+      <Img src={staticFile('assets/ponytail_banner.png')} style={{width: w, height: (w * 545) / 1449, borderRadius: 10, display: 'block'}} />
+    </div>
+  );
+};
 
 /* ---------------- Ponytail dark banner pieces ---------------- */
 const DARK = '#0D0D10';
@@ -359,13 +364,13 @@ const ROWS: [string, string, string][] = [
 export const PlatformTable: React.FC<PageProps> = ({f, ev, vh}) => {
   const cell: React.CSSProperties = {padding: '0 18px', display: 'flex', alignItems: 'center'};
   return (
-    <div style={{width: PAGE_W, height: vh, padding: '18px 24px', boxSizing: 'border-box', fontFamily: TEXT, display: 'flex', flexDirection: 'column'}}>
+    <div style={{width: PAGE_W, padding: '18px 24px', boxSizing: 'border-box', fontFamily: TEXT, display: 'flex', flexDirection: 'column', background: C.white}}>
       <div style={{display: 'grid', gridTemplateColumns: '210px 170px 1fr', height: 58, background: GH.address, borderRadius: 10, fontWeight: 600,
         fontSize: 21, color: C.graphite}}>
         <div style={cell}>Channel</div><div style={cell}>Level</div><div style={cell}>What it does</div>
       </div>
       {ROWS.map(([ch, lvl, what], i) => (
-        <div key={ch} data-a={'row-' + ch} style={{flex: 1, display: 'grid', gridTemplateColumns: '210px 170px 1fr', fontSize: 21, color: C.ink,
+        <div key={ch} data-a={'row-' + ch} style={{minHeight: 64, padding: '8px 0', display: 'grid', gridTemplateColumns: '210px 170px 1fr', fontSize: 22, color: C.ink,
           borderBottom: i < ROWS.length - 1 ? `1.5px solid ${GH.border}` : undefined}}>
           <div style={{...cell, fontWeight: 500}}>
             {f >= e(ev, ch) ? <Chip text={ch} size={22} f={f} at={e(ev, ch)} style={{margin: '0 -10px'}} /> : ch}

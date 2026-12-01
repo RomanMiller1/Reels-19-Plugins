@@ -24,12 +24,14 @@ export type Spec = {
 };
 
 // §4 layouts
+// v2: the face stays on screen from B04 to B21, so every card lives above it (caption / name at y 848, face box from y 980)
 export const R = {
-  B01: {x: 90, y: 340, w: 900, h: 640},
-  SPLIT: {x: 90, y: 250, w: 900, h: 730},
-  TITLE: {x: 90, y: 430, w: 900, h: 630},
-  CARD: {x: 70, y: 260, w: 940, h: 1040},
+  B01: {x: 90, y: 360, w: 900, h: 430},
+  SPLIT: {x: 90, y: 160, w: 900, h: 630},
+  TITLE: {x: 90, y: 360, w: 900, h: 430},
+  CARD: {x: 90, y: 160, w: 900, h: 630},
 };
+const SQUARE = {x: 225, y: 160, w: 630, h: 630};
 export const CHROME_H = 116; // tab bar 64 + address bar 52
 
 const B = (id: string) => beat(id);
@@ -61,7 +63,7 @@ add({key: 'pt-img', beat: 'B04', frame: 'browser', rect: R.TITLE, ...ponytail, p
 }
 {
   const b = B('B06');
-  add({key: 'pt-half', beat: 'B06', frame: 'browser', rect: {x: 70, y: 380, w: 940, h: 800}, ...ponytail, page: P.PonytailHalfTheCode,
+  add({key: 'pt-half', beat: 'B06', frame: 'browser', rect: R.CARD, ...ponytail, page: P.PonytailHalfTheCode,
     cam: [{at: syncF(b, 'качестве'), s: 1.55, a: 'b98', noFit: true}], sel: [{a: 'b98', at: sw(b, 'точности'), pad: 6}]});
 }
 // B07–B09 Unslop
@@ -72,8 +74,8 @@ add({key: 'unslop-repo', beat: 'B07', frame: 'browser', rect: R.TITLE, url: 'git
   const b9 = B('B09');
   const ev = {bump: sw(b8, 'страшненькие'), wipe: b9.from};
   const sel = [{a: '__card', at: b8.from + 6, pad: 0}];
-  add({key: 'unslop-img', beat: 'B08', frame: 'plain', rect: {x: 175, y: 250, w: 730, h: 730}, page: P.UnslopBeforeAfter, ev, sel, fill: true});
-  add({key: 'unslop-img', beat: 'B09', frame: 'plain', rect: {x: 80, y: 300, w: 920, h: 920}, page: P.UnslopBeforeAfter, ev, sel, fill: true});
+  add({key: 'unslop-img', beat: 'B08', frame: 'plain', rect: SQUARE, page: P.UnslopBeforeAfter, ev, sel, fill: true});
+  add({key: 'unslop-img', beat: 'B09', frame: 'plain', rect: SQUARE, page: P.UnslopBeforeAfter, ev, sel, fill: true});
 }
 // B10–B12 EGM
 const egm = {url: 'github.com/google/elephant-goldfish-model', tab: 'GitHub - google/elephant-goldfish-model'};
@@ -100,7 +102,10 @@ add({key: 'ar-repo', beat: 'B13', frame: 'browser', rect: R.TITLE, ...ar, page: 
   const b = B('B15');
   const ev: Record<string, number> = {};
   for (const [w, ch] of [['LinkedIn', 'linkedin'], ['Instagram', 'instagram'], ['X', 'twitter'], ['Reddit', 'reddit']]) ev[ch] = sw(b, w);
-  add({key: 'ar-table', beat: 'B15', frame: 'plain', rect: {x: 70, y: 270, w: 940, h: 1020}, page: P.PlatformTable, ev});
+  // the table is taller than the card now: the camera follows the highlighted rows
+  const cam = [['linkedin', b.from + 2], ['instagram', ev.instagram - 8], ['twitter', ev.twitter - 8], ['reddit', ev.reddit - 8]].map(
+    ([a, at]) => ({at: at as number, s: 1, a: 'row-' + a, dur: 12}));
+  add({key: 'ar-table', beat: 'B15', frame: 'plain', rect: R.CARD, page: P.PlatformTable, ev, cam});
 }
 {
   const b = B('B16');
